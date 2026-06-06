@@ -7,12 +7,13 @@ import java.util.Map;
 
 public class RemoveDuplicatesfromSortedListII {
     public static void main(String[] args) {
-        ListNode testNode = new ListNode(1,new ListNode(1, new ListNode(1, new ListNode(2, new ListNode(3)))));
-        ListNode testNode1 = new ListNode(1,new ListNode(2, new ListNode(3, new ListNode(3, new ListNode(4, new ListNode(5))))));
-        ListNode.printListNode(testNode1);
-        ListNode.printListNode(deleteDuplicates(testNode1));
+        ListNode testNode = new ListNode(1, new ListNode(1, new ListNode(1, new ListNode(2, new ListNode(3)))));
+        ListNode testNode1 = new ListNode(1, new ListNode(2, new ListNode(2)));
+        ListNode.printListNode(testNode);
+        ListNode.printListNode(deleteDuplicates(testNode));
     }
-    public static ListNode deleteDuplicates(ListNode head) {
+
+    public static ListNode deleteDuplicates0(ListNode head) {
         Map<Integer, Integer> count = new HashMap<>();
 
         ListNode current = head;
@@ -29,10 +30,11 @@ public class RemoveDuplicatesfromSortedListII {
         while (current != null) {
             if (count.get(current.val) == 1) {
                 if (prev != null) {
-                    prev.next = current;
+                    prev.next = new ListNode(current.val);
                     prev = prev.next;
                 } else {
-                    prev = current;
+                    prev = new ListNode(current.val);
+
                     res = prev;
                 }
 
@@ -42,4 +44,28 @@ public class RemoveDuplicatesfromSortedListII {
         return res;
     }
 
+
+    public static ListNode deleteDuplicates(ListNode head) {
+        ListNode dummy = new ListNode(0);
+        dummy.next = head; // pointer head to scan through the list
+        ListNode prev = dummy;    // a pointer that tracks the last confirmed unique node
+
+        while (head != null) {
+            // Detect duplicate sequence
+            if (head.next != null && head.val == head.next.val) {
+                // Skip all nodes with same value
+                while (head.next != null && head.val == head.next.val) {
+                    head = head.next;
+                }
+                // Remove duplicates entirely
+                prev.next = head.next;
+            } else {
+                prev = prev.next; // move to the next distinct value
+            }
+            head = head.next;
+        }
+        return dummy.next;
+    }
+
 }
+
