@@ -4,6 +4,43 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GenerateParentheses {
+
+
+        List<String> result = new ArrayList<>();
+        StringBuilder path = new StringBuilder();
+
+        public  List<String> generateParenthesis3(int n) {
+
+        backtrack(n, 0, 0);
+
+        return result;
+    }
+
+        private void backtrack(int n, int left, int right) {
+
+        if (path.length() == 2 * n) {
+            result.add(path.toString());
+            return;
+        }
+
+        // Choose '('
+        if (left < n) {
+            path.append('(');
+            backtrack(n, left + 1, right);
+            path.deleteCharAt(path.length() - 1);
+        }
+
+        // Choose ')'
+        if (right < left) {
+            path.append(')');
+            backtrack(n, left, right + 1);
+            path.deleteCharAt(path.length() - 1);
+        }
+    }
+
+
+
+
     public List<String> generateParenthesis(int n) {
         List<String> result = new ArrayList<>();
         if (n == 0) return result;
@@ -12,9 +49,9 @@ public class GenerateParentheses {
         return result;
     }
 
-    public void backtrack(int n, int left, int right, StringBuilder stringBuilder, List<String> result) {
+    public void backtrack(int n, int left, int right, StringBuilder path, List<String> result) {
         if (left == n && right == n) {
-            result.add(stringBuilder.toString());
+            result.add(path.toString());
             return;
         }
         if (left < right) {
@@ -26,14 +63,14 @@ public class GenerateParentheses {
 
         for (int i = 0; i < 2; i++) {
             char c = "()".charAt(i);
-            stringBuilder.append(c);
+            path.append(c);
             if (c == '(') {
                 left++;
             } else {
                 right++;
             }
-            backtrack(n, left, right, stringBuilder, result);
-            stringBuilder.deleteCharAt(stringBuilder.length() - 1);
+            backtrack(n, left, right, path, result);
+            path.deleteCharAt(path.length() - 1);
             if (c == '(') {
                 left--;
             } else {
@@ -44,8 +81,8 @@ public class GenerateParentheses {
 
     public static void main(String[] args) {
         GenerateParentheses test = new GenerateParentheses();
-        System.out.println(test.generateParenthesis2(3));
-        System.out.println(test.generateParenthesis(1));
+     //   System.out.println(test.generateParenthesis2(3));
+        System.out.println(test.generateParenthesis3(3));
     }
 
 

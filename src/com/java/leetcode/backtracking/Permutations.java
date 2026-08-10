@@ -5,6 +5,11 @@ import java.util.Collections;
 import java.util.List;
 
 public class Permutations {
+    List<List<Integer>> result = new ArrayList<>();
+    List<Integer> path = new ArrayList<>();
+    boolean[] used;
+
+
     public List<List<Integer>> permute(int[] nums) {
         if (nums == null || nums.length == 0) {
             return Collections.emptyList();
@@ -30,11 +35,10 @@ public class Permutations {
 
     public static void main(String[] args) {
         Permutations test = new Permutations();
-        System.out.println(test.permute(new int[]{1,2,3}));
-        System.out.println(test.permute(new int[]{0,1}));
-        System.out.println(test.permute(new int[]{1}));
+        System.out.println(test.permute2(new int[]{1, 2, 3}));
+       // System.out.println(test.permute(new int[]{0, 1}));
+      //  System.out.println(test.permute(new int[]{1}));
     }
-
 
 
     // Time complexity, what you should say in an interview: O(n⋅n!)
@@ -44,26 +48,32 @@ public class Permutations {
     // Two variations:
 // 1. length of k: replace list.size() == nums.length with k
 // 2. number can be reused: remove visited[i] check
-    class Solution {
-        public List<List<Integer>> permute(int[] nums) {
-            List<List<Integer>> res = new ArrayList<>();
-            helper(nums, res, new ArrayList<>(), new boolean[nums.length]);
-            return res;
+
+    public List<List<Integer>> permute2(int[] nums) {
+        used = new boolean[nums.length];
+        backtrack(nums);
+        return result;
+    }
+
+    private void backtrack(int[] nums) {
+        if (path.size() == nums.length) {
+            result.add(new ArrayList<>(path));
+            return;
         }
-        private void helper(int[] nums, List<List<Integer>> res, List<Integer> list, boolean[] visited) {
-            if (list.size() == nums.length) {
-                res.add(new ArrayList<>(list));
-                return;
+
+        for (int i = 0; i < nums.length; i++) {
+            if (used[i]) {
+                continue;
             }
-            for (int i = 0; i < nums.length; i++) {
-                if (!visited[i]) {
-                    list.add(nums[i]);
-                    visited[i] = true;
-                    helper(nums, res, list, visited);
-                    list.remove(list.size() - 1); // backtracking
-                    visited[i] = false; // backtracking
-                }
-            }
+
+            path.add(nums[i]);
+            used[i] = true;
+
+            backtrack(nums);
+
+            path.remove(path.size() - 1);
+            used[i] = false;
         }
     }
+
 }
